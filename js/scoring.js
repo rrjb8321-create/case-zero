@@ -106,7 +106,15 @@
     if (d1 && d2) strengths.push('طبّقت المفهوم على موقف جديد بشكل صحيح.');
     else review.push({ concept: ap.reviewKey || 'السيادة', info: (rub.reviewMap || {})[ap.reviewKey || 'السيادة'] });
 
-    var total = Math.round(dims.reduce(function (s, d) { return s + d.score; }, 0));
+    // تقريب كل محور إلى عدد صحيح بحيث يساوي مجموع المحاور الدرجة الكلية تمامًا
+    var rawSum = dims.reduce(function (s, d) { return s + d.score; }, 0);
+    var total = Math.round(rawSum);
+    var ints = dims.map(function (d) { return Math.floor(d.score + 1e-9); });
+    var rest = total - ints.reduce(function (a, b) { return a + b; }, 0);
+    dims.map(function (d, i) { return { i: i, f: d.score - ints[i] }; }).sort(function (a, b) { return b.f - a.f; }).forEach(function (o) {
+      if (rest > 0 && ints[o.i] < dims[o.i].max) { ints[o.i]++; rest--; }
+    });
+    dims.forEach(function (d, i) { d.score = ints[i]; });
     var level = total >= 85 ? 'محقق متميز' : total >= 70 ? 'محقق متمكن' : total >= 50 ? 'محقق واعد' : 'محقق مبتدئ';
     // إزالة التكرار في المراجعة
     var seen = {}; review = review.filter(function (r) { if (!r.concept || seen[r.concept]) return false; seen[r.concept] = 1; return true; });
