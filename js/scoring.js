@@ -94,17 +94,17 @@
     dims.push({ key: 'explain', label: 'تفسير الإجابة', max: 15, score: round1(a + b + c),
       note: 'طول الشرح ' + wc + ' كلمة، والإشارات إلى الأدلة ' + refs.length + '، ' + (c ? 'وناقشت لماذا لا يكفي عامل واحد.' : 'ولم تناقش لماذا لا يكفي عامل واحد.') });
     if (wc >= 25 && refs.length >= 2) strengths.push('شرحك مفصّل ويشير إلى الأدلة بالاسم أو برقم الصفحة.');
-    if (!c) review.push({ concept: 'مناقشة التفسيرات الأحادية', info: { page: '١٥', text: 'اشرح لماذا لا يكفي النيل وحده أو الجيش وحده، فالدول تنشأ بتضافر مقومات.' } });
-    if (refs.length < 2) review.push({ concept: 'الإشارة إلى الأدلة', info: { page: '', text: 'اذكر اسم الدليل أو رقم الصفحة (مثل E7 أو ص ١٦) عند كل معلومة.' } });
+    if (!c) { var mo = rub.mono || { concept: 'مناقشة التفسيرات الأحادية', page: '١٥', text: 'اشرح لماذا لا يكفي النيل وحده أو الجيش وحده، فالدول تنشأ بتضافر مقومات.' }; review.push({ concept: mo.concept, info: { page: mo.page, text: mo.text } }); }
+    if (refs.length < 2) review.push({ concept: 'الإشارة إلى الأدلة', info: { page: '', text: 'اذكر اسم الدليل أو رقم الصفحة (مثل E7) عند كل معلومة.' } });
 
     // 5) التطبيق (10)
     var ap = rub.apply || {};
     var d1 = hasStem(apply, ap.sovereignty) ? 5 : 0;
     var d2 = hasStem(apply, ap.effect) ? 5 : 0;
     dims.push({ key: 'apply', label: 'تطبيق المفهوم في موقف جديد', max: 10, score: d1 + d2,
-      note: (d1 ? 'حددت الركن الغائب (السيادة). ' : 'لم تحدد الركن الغائب. ') + (d2 ? 'وذكرت أثر غيابه.' : 'ولم تذكر أثر غيابه.') });
+      note: (d1 ? (ap.okA || 'حددت الركن الغائب (السيادة). ') : (ap.noA || 'لم تحدد الركن الغائب. ')) + (d2 ? (ap.okB || 'وذكرت أثر غيابه.') : (ap.noB || 'ولم تذكر أثر غيابه.')) });
     if (d1 && d2) strengths.push('طبّقت المفهوم على موقف جديد بشكل صحيح.');
-    else review.push({ concept: 'السيادة', info: (rub.reviewMap || {})['السيادة'] });
+    else review.push({ concept: ap.reviewKey || 'السيادة', info: (rub.reviewMap || {})[ap.reviewKey || 'السيادة'] });
 
     var total = Math.round(dims.reduce(function (s, d) { return s + d.score; }, 0));
     var level = total >= 85 ? 'محقق متميز' : total >= 70 ? 'محقق متمكن' : total >= 50 ? 'محقق واعد' : 'محقق مبتدئ';
