@@ -346,7 +346,7 @@
       '<p class="muted">تم التقييم بقواعد آلية تقرأ الكلمات المفتاحية ودقة مراحل التحقيق وأدلتك المختارة. ليس تقييم معلم، فاعتبره مؤشرًا للمراجعة.</p>' +
       (p.history.length > 1 ? '<div class="chip">محاولاتك: ' + p.history.map(function (h) { return ar(h.total); }).join(' ← ') + '</div>' : '') + '</div></div></div>' +
       '<div class="grid g2" style="margin-top:16px"><div class="card"><h3>تفصيل الدرجات</h3>' + r.dims.map(function (d) {
-        return '<div class="dim"><div class="h"><span>' + esc(d.label) + '</span><span>' + ar(d.score) + ' / ' + ar(d.max) + '</span></div><div class="bar"><i style="width:' + Math.round(d.score / d.max * 100) + '%"></i></div><div class="n">' + esc(d.note) + '</div></div>';
+        return '<div class="dim"><div class="h"><span>' + esc(d.label) + '</span><span>حصلت على ' + ar(d.score) + ' من ' + ar(d.max) + '</span></div><div class="bar"><i style="width:' + Math.round(d.score / d.max * 100) + '%"></i></div><div class="n">' + esc(d.note) + '</div></div>';
       }).join('') + '</div><div>' +
       '<div class="card"><h3>نقاط القوة</h3>' + (r.strengths.length ? '<ul class="clean">' + r.strengths.map(function (s) { return '<li class="ok-i">' + esc(s) + '</li>'; }).join('') + '</ul>' : '<p class="muted">لم تظهر نقاط قوة واضحة بعد. جرّب كتابة استنتاج أطول يذكر المفاهيم بأسمائها.</p>') + '</div>' +
       '<div class="card" style="margin-top:16px"><h3>أين تجد كل دليل في الكتاب</h3><ul class="clean">' + (cs.evidence || []).map(function (e) { return '<li><b style="direction:ltr;display:inline-block;color:var(--gold)">' + esc(e.id) + '</b> ' + esc(e.title) + ' <span class="src">(' + pg(e.page) + ')</span></li>'; }).join('') + '</ul></div>' +
