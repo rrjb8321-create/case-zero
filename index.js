@@ -63,7 +63,7 @@
       '<figcaption class="muted" style="font-size:.82rem">رسم تخطيطي مبسّط من إعداد المنصة، الأبعاد ليست حقيقية.</figcaption></figure>';
   }
   function evBody(e) {
-    var h = '<div class="row" style="margin-bottom:8px"><span class="chip gold">' + esc(e.kind || 'دليل') + '</span><span class="chip">' + pg(e.page) + '</span></div>';
+    var h = '<div class="row" style="margin-bottom:8px"><span class="chip gold">' + esc(e.kind || 'دليل') + '</span></div>';
     if (e.text) h += '<div class="' + (e.quote ? 'quote-text' : 'plain-text') + '">' + esc(e.text) + '</div>';
     if (e.list) h += '<ul class="clean">' + e.list.map(function (t) { return '<li class="quote-text" style="margin:8px 0">' + esc(t) + '</li>'; }).join('') + '</ul>';
     if (e.table) h += '<table class="tbl"><thead><tr>' + e.table.head.map(function (x) { return '<th>' + esc(x) + '</th>'; }).join('') + '</tr></thead><tbody>' +
@@ -123,7 +123,7 @@
       '<div class="row" style="margin-top:14px"><a class="btn gold" href="' + (S.student ? '#/dashboard' : '#/register') + '">' + (S.student ? 'تابع تحقيقك' : 'ابدأ أول قضية') + '</a><a class="btn ghost" href="#/library">المكتبة</a></div></div>' +
       '<div class="hero-art"><svg viewBox="0 0 400 400" aria-hidden="true"><defs><radialGradient id="g1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="190" fill="url(#g1)"/><circle cx="180" cy="180" r="90" fill="#0e1d40" stroke="#22d3ee" stroke-width="10"/><path d="M248 248l86 86" stroke="#f5c451" stroke-width="18" stroke-linecap="round"/><text x="180" y="205" text-anchor="middle" font-size="80" font-weight="800" fill="#f5c451" font-family="Cairo,sans-serif">٠</text></svg></div></section>' +
       '<h2 style="margin-top:24px">كيف تعمل كل قضية؟</h2><div class="grid g3 steps5" style="margin-top:22px">' +
-      [['ملف القضية', 'لغز واضح، وهدف تعليمي، وأسماء المفاهيم المطلوبة.'], ['الأدلة', 'نصوص ووثائق وجداول من الكتاب، كل دليل برقم صفحته.'], ['التحقيق', 'فرز الأدلة، مقارنة، اختبار فرضيات، وسلسلة سبب ونتيجة.'], ['الحل', 'تكتب استنتاجك وتختار أدلتك وتشرح اختيارك.'], ['التعلم', 'بعد التقييم: الشرح، القاعدة، الأخطاء الشائعة، واختبار قصير.']].map(function (x) {
+      [['ملف القضية', 'لغز واضح، وهدف تعليمي، وأسماء المفاهيم المطلوبة.'], ['الأدلة', 'نصوص ووثائق وجداول من الكتاب. تبحث عن مكانها في الكتاب بنفسك، وتظهر أرقام الصفحات في تقرير الحل.'], ['التحقيق', 'فرز الأدلة، مقارنة، اختبار فرضيات، وسلسلة سبب ونتيجة.'], ['الحل', 'تكتب استنتاجك وتختار أدلتك وتشرح اختيارك.'], ['التعلم', 'بعد التقييم: الشرح، القاعدة، الأخطاء الشائعة، واختبار قصير.']].map(function (x) {
         return '<div class="card flat"><h3>' + x[0] + '</h3><p class="muted">' + x[1] + '</p></div>';
       }).join('') + '</div>' +
       '<h2 style="margin-top:34px">القضية المتاحة الآن</h2>' + caseCard(cs) +
@@ -220,7 +220,7 @@
       '<div class="grid g3">' + ev.map(function (e) {
         var snip = e.text || (e.list && e.list[0]) || (e.table && e.table.head.join(' · ')) || '';
         return '<article class="card ev ' + (p.viewed[e.id] ? 'viewed' : '') + '"><span class="id">' + esc(e.id) + '</span>' +
-          '<div class="row"><span class="chip gold">' + esc(e.kind) + '</span><span class="chip">' + pg(e.page) + '</span></div><h3 style="margin:.2em 0">' + esc(e.title) + '</h3>' +
+          '<div class="row"><span class="chip gold">' + esc(e.kind) + '</span></div><h3 style="margin:.2em 0">' + esc(e.title) + '</h3>' +
           '<div class="snip">' + esc(snip.slice(0, 120)) + '…</div>' +
           '<div class="row spread" style="margin-top:auto"><button class="btn sm" data-act="openev" data-id="' + esc(e.id) + '">' + (p.viewed[e.id] ? 'اقرأ مرة أخرى' : 'افتح الدليل') + '</button>' +
           '<button class="pin ' + (p.pinned[e.id] ? 'on' : '') + '" data-act="pin" data-id="' + esc(e.id) + '" aria-pressed="' + (!!p.pinned[e.id]) + '" aria-label="تثبيت الدليل ' + esc(e.id) + '">★</button></div></article>';
@@ -327,7 +327,7 @@
       '<form class="card" data-form="solve" novalidate>' +
       '<label class="f" for="sc">١. استنتاجك</label><p class="muted" style="margin:0">' + esc(sv.conclusionPrompt || '') + '</p><textarea id="sc" name="conclusion">' + esc(d.conclusion) + '</textarea><div class="counter" id="cc">' + ar(wc(d.conclusion)) + ' كلمة (الحد الأدنى ' + ar(sv.minConclusionWords || 10) + ')</div>' +
       '<label class="f">٢. الأدلة التي اعتمدت عليها (اختر ' + ar(sv.minEvidence || 2) + ' على الأقل)</label><div class="checks">' + ev.map(function (e) {
-        return '<label><input type="checkbox" name="ev" value="' + esc(e.id) + '" ' + ((d.evidence || []).indexOf(e.id) !== -1 ? 'checked' : '') + '><span><b style="direction:ltr;display:inline-block;color:var(--gold)">' + esc(e.id) + '</b> ' + esc(e.title) + ' <span class="muted">(' + pg(e.page) + ')</span>' + (p.pinned[e.id] ? ' ★' : '') + '</span></label>';
+        return '<label><input type="checkbox" name="ev" value="' + esc(e.id) + '" ' + ((d.evidence || []).indexOf(e.id) !== -1 ? 'checked' : '') + '><span><b style="direction:ltr;display:inline-block;color:var(--gold)">' + esc(e.id) + '</b> ' + esc(e.title) + '' + (p.pinned[e.id] ? ' ★' : '') + '</span></label>';
       }).join('') + '</div>' +
       '<label class="f" for="sx">٣. لماذا اخترت هذه الأدلة؟ اشرح تفكيرك</label><p class="muted" style="margin:0">' + esc(sv.explainPrompt || '') + '</p><textarea id="sx" name="explain">' + esc(d.explain) + '</textarea><div class="counter" id="xc">' + ar(wc(d.explain)) + ' كلمة</div>' +
       '<label class="f" for="sa">٤. تطبيق في موقف جديد</label><p class="muted" style="margin:0">' + esc(sv.applyPrompt || '') + '</p><textarea id="sa" name="apply" style="min-height:90px">' + esc(d.apply) + '</textarea>' +
@@ -349,6 +349,7 @@
         return '<div class="dim"><div class="h"><span>' + esc(d.label) + '</span><span>' + ar(d.score) + ' / ' + ar(d.max) + '</span></div><div class="bar"><i style="width:' + Math.round(d.score / d.max * 100) + '%"></i></div><div class="n">' + esc(d.note) + '</div></div>';
       }).join('') + '</div><div>' +
       '<div class="card"><h3>نقاط القوة</h3>' + (r.strengths.length ? '<ul class="clean">' + r.strengths.map(function (s) { return '<li class="ok-i">' + esc(s) + '</li>'; }).join('') + '</ul>' : '<p class="muted">لم تظهر نقاط قوة واضحة بعد. جرّب كتابة استنتاج أطول يذكر المفاهيم بأسمائها.</p>') + '</div>' +
+      '<div class="card" style="margin-top:16px"><h3>أين تجد كل دليل في الكتاب</h3><ul class="clean">' + (cs.evidence || []).map(function (e) { return '<li><b style="direction:ltr;display:inline-block;color:var(--gold)">' + esc(e.id) + '</b> ' + esc(e.title) + ' <span class="src">(' + pg(e.page) + ')</span></li>'; }).join('') + '</ul></div>' +
       '<div class="card" style="margin-top:16px"><h3>مفاهيم تحتاج إلى مراجعة</h3>' + (r.review.length ? '<ul class="clean">' + r.review.map(function (x) { return '<li class="rev-i"><b>' + esc(x.concept) + '</b>' + (x.info ? ': ' + esc(x.info.text) + (x.info.page ? ' <span class="src">(ص ' + esc(x.info.page) + ')</span>' : '') : '') + '</li>'; }).join('') + '</ul>' : '<p class="muted">لا توجد مفاهيم تحتاج إلى مراجعة في هذه المحاولة.</p>') + '</div></div></div>' +
       '<div class="card" style="margin-top:16px"><h3>ما كتبته</h3><p><b>الاستنتاج:</b> ' + para(p.solution.conclusion) + '</p><p><b>الأدلة:</b> ' + (p.solution.evidence || []).map(function (e) { return '<span class="chip gold" style="direction:ltr">' + esc(e) + '</span>'; }).join(' ') + '</p><p><b>الشرح:</b> ' + para(p.solution.explain) + '</p><p><b>التطبيق:</b> ' + para(p.solution.apply) + '</p></div>' +
       '<div class="row" style="margin-top:18px"><a class="btn gold" href="#/learn/' + esc(id) + '">افتح صفحة الشرح</a><button class="btn ghost" data-act="editsol">عدّل الحل وأعد التقييم</button><a class="btn ghost" href="#/quiz/' + esc(id) + '">الاختبار</a></div>';
