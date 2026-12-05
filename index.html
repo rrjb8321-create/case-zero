@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1530">
+  <title>CASE ZERO | كل درس وراءه لغز، وكل معلومة دليل</title>
+  <meta name="description" content="منصة تعليمية تحوّل دروس البكالوريا المصرية إلى قضايا تحقيق: أدلة، استنتاج، وتقييم لجودة تفكيرك.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1530'/%3E%3Ccircle cx='28' cy='28' r='13' fill='none' stroke='%2322d3ee' stroke-width='5'/%3E%3Cpath d='M38 38l14 14' stroke='%23f5c451' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <a class="skip" href="#app">تخطَّ إلى المحتوى</a>
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#/" aria-label="CASE ZERO الصفحة الرئيسية">
+      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><circle cx="28" cy="28" r="14" fill="none" stroke="#22d3ee" stroke-width="5"/><path d="M39 39l14 14" stroke="#f5c451" stroke-width="6" stroke-linecap="round"/></svg>
+      <span class="brand-name">CASE <b>ZERO</b></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+      <a href="#/" data-nav="home">الرئيسية</a>
+      <a href="#/dashboard" data-nav="dashboard">لوحتي</a>
+      <a href="#/library" data-nav="library">المكتبة</a>
+      <a href="#/profile" data-nav="profile">ملفي</a>
+      <a href="#/admin" data-nav="admin">الإدارة</a>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="footer">
+    <div><b>CASE ZERO</b> · كل درس وراءه لغز، وكل معلومة دليل</div>
+    <div class="muted">نسخة أولية: يُحفظ تقدمك في متصفح هذا الجهاز فقط (LocalStorage). لا يوجد تسجيل دخول حقيقي ولا قاعدة بيانات سحابية.</div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="drawer-back" id="drawerBack" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="عرض الدليل" hidden></aside>
+
+  <script src="data/cases.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
